@@ -28,9 +28,11 @@ jobs:
         run: |
           mkdir -p app/src/main/java/com/bluepulse/app
           mkdir -p app/src/main/assets/www
+
           cp MainActivity.java app/src/main/java/com/bluepulse/app/
           cp AndroidManifest.xml app/src/main/
           cp index.html app/src/main/assets/www/
+
           cat > settings.gradle <<'EOF'
           pluginManagement {
               repositories {
@@ -49,14 +51,18 @@ jobs:
           rootProject.name = "BluePulse"
           include(":app")
           EOF
+
           echo "plugins { id 'com.android.application' version '8.7.3' apply false }" > build.gradle
+
           cat > app/build.gradle <<'EOF'
           plugins {
               id 'com.android.application'
           }
+
           android {
               namespace 'com.bluepulse.app'
               compileSdk 35
+
               defaultConfig {
                   applicationId 'com.bluepulse.app'
                   minSdk 23
@@ -74,3 +80,4 @@ jobs:
         with:
           name: BluePulse-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          
